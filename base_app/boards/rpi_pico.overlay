@@ -1,0 +1,21 @@
+/ {
+    leds {
+        compatible = "gpio-leds";
+        white_led: white_led {
+            gpios = <&gpio0 14 GPIO_ACTIVE_HIGH>;
+        };
+        red_led: red_led {
+            gpios = <&gpio0 15 GPIO_ACTIVE_HIGH>;
+        };
+    };
+
+    chosen {
+        zephyr,console = &cdc_acm_uart0;
+    };
+};
+
+&zephyr_udc0 {
+    cdc_acm_uart0: cdc_acm_uart0 {
+        compatible = "zephyr,cdc-acm-uart";
+    };
+};
