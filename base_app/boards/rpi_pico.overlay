@@ -2,7 +2,7 @@
     leds {
         compatible = "gpio-leds";
         white_led: white_led {
-            gpios = <&gpio0 14 GPIO_ACTIVE_HIGH>;
+            gpios = <&gpio0 16 GPIO_ACTIVE_HIGH>;
         };
         red_led: red_led {
             gpios = <&gpio0 15 GPIO_ACTIVE_HIGH>;
