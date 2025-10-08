@@ -1,0 +1,7 @@
+# create a new option in menuconfig
+config SAY_HELLO
+    bool "Basic print test to console"
+    default n   # set the library to be desable by default
+    depends on PRINTK       # make it dependent on PRINTK   
+    help
+        Adds say_hello() function to print a basic message to the console
