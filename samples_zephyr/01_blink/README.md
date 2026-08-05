@@ -1,5 +1,5 @@
-| Supported Targets | ESP32-S3 | RASPBERRY PI PICO 2 |
-| ----------------- | -------- | ------------------- |
+| Supported Targets | ESP32-S3 | RASPBERRY PI PICO 2 | STM32F103 - BLUE PILL |
+| ----------------- | -------- | ------------------- | --------------------- |
 
 # Blink Multi-Board — Zephyr RTOS
 
@@ -16,7 +16,7 @@ una app freestanding de Zephyr.
 .
 ├── boards/
 │   ├── esp32s3_devkitc.overlay
-│   ├── rpi_pico2.conf
+│   ├── stm32f103.overlay
 │   └── rpi_pico2.overlay
 ├── src/
 │   └── main.c
@@ -84,8 +84,11 @@ generada, por eso `my-led-green` en el `.overlay` se lee como
 
 ```bash
 export ZEPHYR_BASE=~/zephyrproject/zephyr
+
 west build -p always -b esp32s3_devkitc/esp32s3/procpu -- -DDTC_FILE=boards/esp32s3_devkitc.overlay
+
 west flash
+
 west espressif monitor
 ```
 
@@ -98,10 +101,28 @@ west espressif monitor
 
 ```bash
 export ZEPHYR_BASE=~/zephyrproject/zephyr
+
 west build -p always -b rpi_pico2/rp2350a/m33 -DDTC_FILE=boards/rpi_pico2.overlay
+
 west flash   # requiere picotool, o copia el .uf2 manualmente en modo BOOTSEL
+
 picocom -b 115200 /dev/ttyACM0   # o /dev/ttyUSB0 si usas consola por UART físico
 ```
+
+## BLUE PILL (STM32F103_DEV)
+
+Para usar el stm32 se requiere de la herramienta stm32flash, la cual en arch se puede descargar desde el AUR
+
+### Comandos
+
+```bash
+export ZEPHYR_BASE=~/zephyrproject/zephyr
+
+west build -p always -b stm32_min_dev -- -DDTC_OVERLAY_FILE=boards/stm32f103.overlay
+
+stm32flash -w build/zephyr/zephyr.bin -v -g 0x0 /dev/ttyUSB0
+```
+
 
 ---
 

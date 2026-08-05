@@ -1,0 +1,20 @@
+/ {
+    leds {
+        compatible = "gpio-leds";
+
+        led_green: led_green {
+            gpios = <&gpioc 13 GPIO_ACTIVE_LOW>;
+            label = "Onboard LED";
+        };
+
+        led_red: led_red {
+            gpios = <&gpioa 5 GPIO_ACTIVE_HIGH>;
+            label = "External LED";
+        };
+    };
+
+    aliases {
+        my-led-green = &led_green;
+        my-led-red = &led_red;
+    };
+};
