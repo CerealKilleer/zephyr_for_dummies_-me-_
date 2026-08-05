@@ -5,7 +5,12 @@ cmake_minimum_required(VERSION 3.20.0)
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 
 # Name the project
-project(hello_blink)
+project(
+    hello_world
+    VERSION 1.0
+    DESCRIPTION "the classic"
+    LANGUAGES C 
+)
 
 # Include the library (via directory)
 add_subdirectory(lib/say_hello)

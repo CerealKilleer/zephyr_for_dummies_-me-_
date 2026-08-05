@@ -1,5 +1,5 @@
 #include "my_lib.h"
 
 void say_hello() {
-    printf("Hello/r/n");
+    printk("Hello/n");
 }

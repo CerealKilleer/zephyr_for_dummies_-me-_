@@ -4,7 +4,7 @@
             "name": "Linux",
             "includePath": [
                 "${workspaceFolder}/**",
-                "/home/julian-sanchez/pruebas/zephyr/zephyr/include/**"
+                "/home/juliansan/zephyrproject/zephyr/include/**"
             ],
             "defines": [],
             "compilerPath": "/usr/bin/clang",
