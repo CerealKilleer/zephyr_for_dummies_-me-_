@@ -1,0 +1,13 @@
+/ {
+    aliases {
+        my-led-green = &led0;
+        my-led-red = &my_led_red;
+    };
+
+    leds {
+        compatible = "gpio-leds";
+        my_led_red: my_led_red_0 {
+            gpios = <&gpio0 15 GPIO_ACTIVE_HIGH>;
+        };
+    };
+};
