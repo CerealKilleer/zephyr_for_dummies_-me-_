@@ -13,7 +13,7 @@ int main(void)
 {
     uint32_t rnd;
 
-#ifdef CONFIG_FPU    
+#if defined(CONFIG_FPU) || defined(CONFIG_PICOLIBC_IO_FLOAT)    
     double rnd_float;
 #endif
 
@@ -23,7 +23,7 @@ int main(void)
         // Print random number
         rnd = sys_rand32_get();
         
-#ifdef CONFIG_FPU        
+#if defined(CONFIG_FPU) || defined(CONFIG_PICOLIBC_IO_FLOAT)        
         rnd_float = (double)rnd / (__UINT32_MAX__ + 1.0);
         printk("Random value: %.3f\r\n", rnd_float);
 #else   
