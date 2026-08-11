@@ -1,0 +1,16 @@
+/ {
+
+    aliases {
+        led0 = &led_onboard;
+
+    };
+
+    leds {
+        compatible = "gpio-leds";
+
+        led_onboard: led_onboard {
+            gpios = <&gpioc 13 GPIO_ACTIVE_HIGH>;
+            label = "Onboard LED";
+        }; 
+    };
+};
