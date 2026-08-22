@@ -1,0 +1,28 @@
+#include <zephyr/dt-bindings/pinctrl/esp32s3-pinctrl.h>
+
+/ {
+    aliases {
+        my-imu = &mpu6050_0;
+    };
+};
+
+&pinctrl {
+    i2c0_custom: i2c0_custom {
+        group1 {
+            pinmux = <I2C0_SDA_GPIO3>, <I2C0_SCL_GPIO4>;
+            bias-pull-up;
+            drive-open-drain;
+            output-high;
+        };
+    };
+};
+
+&i2c0 {
+    pinctrl-0 = <&i2c0_custom>;
+    pinctrl-names = "default";
+
+    mpu6050_0: mpu_6050@68 {
+        compatible = "mpu6050,driver";
+        reg = <0x68>;
+    };
+};
