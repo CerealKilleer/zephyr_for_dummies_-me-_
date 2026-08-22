@@ -1,0 +1,14 @@
+description: MPU6050 IMU (I2C)
+compatible: "mpu6050,driver"
+
+include: i2c-device.yaml
+
+properties:
+  range-accel:
+    type: int
+    default: 2
+    enum: [2, 4, 8, 16]
+  range-gyro:
+    type: int
+    default: 250
+    enum: [250, 500, 1000, 2000]

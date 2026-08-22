@@ -1,0 +1,6 @@
+config CUSTOM_MPU6050
+    bool "Software component for mpu6050 IMU sensor"
+    default n       # Set the driver to be disabled by default
+    depends on I2C  # Make it dependent on I2C driver
+    help
+        Enable the mpu6050 driver
